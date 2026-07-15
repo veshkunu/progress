@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-bg text-slate-800 antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  html.dark body {
+    @apply bg-slate-950 text-slate-100;
+  }
+
+  /* Nicer focus rings, Apple-ish */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary/50 ring-offset-2 ring-offset-transparent;
+  }
+}
+
+@layer components {
+  /* Reusable surface = white card, soft shadow, 16px radius */
+  .card {
+    @apply rounded-card bg-white shadow-card;
+  }
+  html.dark .card {
+    @apply bg-slate-900/80 shadow-none ring-1 ring-white/5;
+  }
+
+  /* Frosted glass panel */
+  .glass {
+    @apply rounded-card border border-white/40 bg-white/70 shadow-soft backdrop-blur-xl;
+  }
+  html.dark .glass {
+    @apply border-white/10 bg-slate-900/60;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+           transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-white shadow-soft hover:bg-primary-600 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:opacity-90 active:scale-[0.98];
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800
+           placeholder:text-slate-400 transition focus:border-primary focus:ring-2 focus:ring-primary/30
+           dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300;
+  }
+}
+
+/* Loading skeleton shimmer */
+.skeleton {
+  @apply relative overflow-hidden rounded-xl bg-slate-200/70 dark:bg-slate-800;
+}
+.skeleton::after {
+  content: '';
+  @apply absolute inset-0 -translate-x-full animate-shimmer
+         bg-gradient-to-r from-transparent via-white/60 to-transparent dark:via-white/10;
+}
+
+/* FullCalendar theming to match the app */
+.fc {
+  --fc-border-color: theme('colors.slate.200');
+  --fc-today-bg-color: theme('colors.primary.50');
+  --fc-page-bg-color: transparent;
+  font-family: inherit;
+}
+html.dark .fc {
+  --fc-border-color: theme('colors.slate.800');
+  --fc-today-bg-color: rgba(79, 70, 229, 0.12);
+  --fc-neutral-bg-color: theme('colors.slate.900');
+}
+.fc .fc-toolbar-title {
+  @apply text-lg font-bold text-slate-900 dark:text-white;
+}
+.fc .fc-button {
+  @apply rounded-lg border-0 bg-slate-100 px-3 py-1.5 text-sm font-medium capitalize text-slate-600
+         shadow-none dark:bg-slate-800 dark:text-slate-300;
+}
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:hover {
+  @apply bg-primary text-white;
+}
+.fc .fc-button-primary:focus {
+  @apply shadow-none ring-2 ring-primary/40;
+}
+.fc .fc-col-header-cell-cushion {
+  @apply py-2 text-xs font-semibold uppercase tracking-wide text-slate-400;
+}
+.fc .fc-daygrid-day-number {
+  @apply p-2 text-sm text-slate-600 dark:text-slate-300;
+}
+.fc .fc-daygrid-event {
+  @apply cursor-pointer rounded-md border-0 px-1.5 py-0.5 text-xs font-medium text-white;
+}
+.fc .fc-daygrid-event:hover {
+  filter: brightness(0.95);
+}
+.fc .fc-more-link {
+  @apply text-xs font-medium text-primary;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300 dark:bg-slate-700;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
